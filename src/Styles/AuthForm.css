@@ -1,0 +1,204 @@
+/* File: src/Styles/AuthForm.css */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 20px;
+}
+
+.auth-form {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    padding: 30px;
+    width: 100%;
+    max-width: 450px;
+}
+
+.auth-title {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 25px;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.tab-container {
+    display: flex;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.tab-button {
+    flex: 1;
+    padding: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    color: #7f8c8d;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+    text-transform: none;
+}
+
+.tab-button.active {
+    color: #3498db;
+    border-bottom: 3px solid #3498db;
+}
+
+.tab-button:hover:not(.active) {
+    color: #3498db;
+    background-color: rgba(52, 152, 219, 0.05);
+}
+
+.form-group {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.form-group .MuiTextField-root {
+    width: 100%;
+}
+
+.form-group .MuiInputLabel-root {
+    color: #7f8c8d;
+}
+
+.form-group .MuiOutlinedInput-root {
+    border-radius: 8px;
+}
+
+.form-group .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+    border-color: #3498db;
+}
+
+.form-group .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: #3498db;
+    border-width: 2px;
+}
+
+.form-group .MuiInputLabel-root.Mui-focused {
+    color: #3498db;
+}
+
+.password-input-container {
+    position: relative;
+    width: 100%;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 5px;
+    z-index: 2;
+}
+
+.password-toggle:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 14px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+    text-transform: none;
+}
+
+.submit-button:hover:not(:disabled) {
+    background-color: #2980b9;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+}
+
+.submit-button:disabled {
+    background-color: #bdc3c7;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.loading {
+    display: inline-block;
+}
+
+.message {
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 15px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.message.success {
+    background-color: rgba(46, 204, 113, 0.1);
+    color: #27ae60;
+    border: 1px solid #2ecc71;
+}
+
+.message.error {
+    background-color: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+}
+
+/* Material-UI TextField custom styles */
+.MuiTextField-root {
+    margin-bottom: 20px;
+}
+
+.MuiOutlinedInput-input {
+    padding: 14px;
+}
+
+.MuiInputLabel-outlined {
+    transform: translate(14px, 14px) scale(1);
+}
+
+.MuiInputLabel-outlined.MuiInputLabel-shrink {
+    transform: translate(14px, -6px) scale(0.75);
+}
+
+.MuiOutlinedInput-notchedOutline {
+    border-color: #ddd;
+}
+
+.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: #3498db !important;
+    border-width: 2px !important;
+}
+
+.MuiInputLabel-root.Mui-focused {
+    color: #3498db !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .auth-form {
+        padding: 20px;
+    }
+
+    .auth-title {
+        font-size: 24px;
+    }
+
+    .MuiOutlinedInput-input {
+        padding: 12px;
+    }
+}
