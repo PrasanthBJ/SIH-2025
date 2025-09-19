@@ -1,7 +1,8 @@
 // File: src/Components/AuthForm.jsx
 import React, { useState } from 'react';
-import '/src/Styles/AuthForm.css'
-import {TextField, Typography} from "@mui/material";
+import '/src/Styles/AuthForm.css';
+import { TextField } from "@mui/material";
+import { useNavigate } from "react-router-dom";  // ✅ Import navigate hook
 
 const AuthForm = () => {
     const [activeTab, setActiveTab] = useState('signin');
@@ -11,6 +12,8 @@ const AuthForm = () => {
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState('');
+
+    const navigate = useNavigate(); // ✅ initialize navigate
 
     // Simulate API call
     const simulateAPICall = () => {
@@ -34,7 +37,6 @@ const AuthForm = () => {
         setMessage('');
 
         try {
-            // Validation
             if (!email || !password) {
                 throw new Error('Email and password are required');
             }
@@ -43,20 +45,20 @@ const AuthForm = () => {
                 throw new Error('Name is required for registration');
             }
 
-            // Simulate API call
             const result = await simulateAPICall();
 
-            // Store token (in a real app, you might use context or redux)
             localStorage.setItem('token', result.token);
             localStorage.setItem('user', JSON.stringify(result.user));
 
-            setMessage(activeTab === 'signup'
-                ? 'Registration successful! Redirecting...'
-                : 'Login successful! Redirecting...');
+            setMessage(
+                activeTab === 'signup'
+                    ? 'Registration successful! Redirecting...'
+                    : 'Login successful! Redirecting...'
+            );
 
-            // Simulate redirect
+            // ✅ Navigate instead of window.location.href
             setTimeout(() => {
-                window.location.href = '/home';
+                navigate("/dashboard"); // send user to Admin Dashboard
             }, 2000);
 
         } catch (err) {
@@ -89,27 +91,27 @@ const AuthForm = () => {
                 <form onSubmit={handleSubmit}>
                     {activeTab === 'signup' && (
                         <div className="form-group">
-
                             <TextField
                                 id="name"
-                                label={"Full Name"}
+                                label="Full Name"
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
                                 disabled={loading}
-                                placeholder={"Full Name"}
-
+                                placeholder="Full Name"
+                                fullWidth
                             />
                         </div>
                     )}
 
                     <div className="form-group">
                         <TextField
-                            label={"Email"}
+                            label="Email"
                             id="email"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             disabled={loading}
                             placeholder="Enter your email"
+                            fullWidth
                         />
                     </div>
 
@@ -118,11 +120,12 @@ const AuthForm = () => {
                             <TextField
                                 type={showPassword ? "text" : "password"}
                                 id="password"
-                                label={"Password"}
+                                label="Password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 disabled={loading}
                                 placeholder="Enter your password"
+                                fullWidth
                             />
                             <button
                                 type="button"
@@ -135,11 +138,7 @@ const AuthForm = () => {
                         </div>
                     </div>
 
-                    <button
-                        type="submit"
-                        className="submit-button"
-                        disabled={loading}
-                    >
+                    <button type="submit" className="submit-button" disabled={loading}>
                         {loading ? (
                             <span className="loading">Processing...</span>
                         ) : activeTab === 'signup' ? (

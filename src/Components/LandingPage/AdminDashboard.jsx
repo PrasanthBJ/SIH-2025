@@ -1,111 +1,84 @@
-// File: src/Components/LandingPage.jsx
-import React from 'react';
-import '/src/Styles/AdminDashboard.css';
-import { Button, Card, CardContent, Grid, Typography } from '@mui/material';
-import {
-    Security as SecurityIcon,
-    Storage as DatabaseIcon,
-    Speed as SpeedIcon
-} from '@mui/icons-material';
+import React, { useState } from "react";
+import "/src/Styles/AdminDashboard.css";
+import { useNavigate } from "react-router-dom";
 
-const LandingPage = () => {
+
+function AdminDashboard() {
+    const [menuOpen, setMenuOpen] = useState(false);
+    const navigate = useNavigate();
+
+
     return (
-        <div className="landing-container">
-            {/* Hero Section */}
-            <section className="hero-section">
-                <div className="hero-content">
-                    <Typography variant="h2" component="h1" className="hero-title">
-                        Authenticate Your Degree with Confidence
-                    </Typography>
-                    <Typography variant="h6" component="p" className="hero-subtitle">
-                        Our platform provides a secure and reliable way to verify the authenticity of academic degrees
-                        issued by higher education institutions across Jharkhand. Protect your credentials and ensure
-                        your achievements are recognized.
-                    </Typography>
-                    <div className="hero-buttons">
-                        <Button variant="contained" color="primary" size="large" className="cta-button">
-                            Start Verification
-                        </Button>
-                        <Button variant="outlined" color="primary" size="large" className="cta-button">
-                            Learn More
-                        </Button>
+        <div className="dashboard-container">
+            {/* Navbar */}
+            <nav className="navbar">
+                <div className="nav-logo">Doc-Verifier</div>
+
+                {/* Hamburger for small screens */}
+                <div
+                    className={`hamburger ${menuOpen ? "open" : ""}`}
+                    onClick={() => setMenuOpen(!menuOpen)}
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <ul className={`nav-links ${menuOpen ? "active" : ""}`}>
+                    <li>Home</li>
+                    <li>About</li>
+                    <li>Dashboard</li>
+                    <li>Help</li>
+                    <li className="logout-btn">Logout</li>
+                </ul>
+            </nav>
+
+            {/* Dashboard Card */}
+            <div className="dashboard-card">
+                <h2 className="dashboard-title">Admin Dashboard</h2>
+                <p className="dashboard-desc">
+                    Welcome to the <b>Doc-Verifier</b> Admin Panel.
+                    This platform was built as part of the <b>Smart India Hackathon</b> to
+                    detect and prevent <b>fake degrees and forged certificates</b>.
+                    As an admin, you can monitor verification requests, manage institutions,
+                    track forgery alerts, and analyze reports for improved security.
+                </p>
+
+                {/* Dashboard Sections */}
+                <div className="dashboard-grid">
+                    <div className="dashboard-box">
+                        <h3>Verification Requests</h3>
+                        <p>View and approve/reject uploaded certificates.</p>
+                        <button className="dashboard-btn"  onClick={() => navigate("/upload")}   >Open</button>
+                    </div>
+
+                    <div className="dashboard-box">
+                        <h3>Forgery Alerts</h3>
+                        <p>Track and investigate suspicious activities.</p>
+                        <button className="dashboard-btn">View Alerts</button>
+                    </div>
+
+                    <div className="dashboard-box">
+                        <h3>Analytics</h3>
+                        <p>View trends, verification stats, and reports.</p>
+                        <button className="dashboard-btn">View Analytics</button>
+                    </div>
+
+                    <div className="dashboard-box">
+                        <h3>Institutions</h3>
+                        <p>Manage universities, colleges, and partners.</p>
+                        <button className="dashboard-btn">Manage</button>
+                    </div>
+
+                    <div className="dashboard-box">
+                        <h3>Settings</h3>
+                        <p>Configure access, security, and admin preferences.</p>
+                        <button className="dashboard-btn">Configure</button>
                     </div>
                 </div>
-            </section>
-
-            {/* Features Section */}
-            <section className="features-section">
-                <Typography variant="h3" component="h2" className="section-title" align="center">
-                    Key Features
-                </Typography>
-                <Typography variant="h6" component="p" className="section-subtitle" align="center">
-                    Our system offers a comprehensive suite of tools to ensure the integrity of academic credentials.
-                </Typography>
-
-                <div className="features-container">
-                    <Grid container spacing={4} className="features-grid">
-                        <Grid item xs={12} md={4}>
-                            <Card className="feature-card">
-                                <div className="icon-dial">
-                                    <SecurityIcon className="feature-icon" />
-                                </div>
-                                <CardContent className="feature-content">
-                                    <Typography variant="h5" component="h3" className="feature-title">
-                                        Secure Verification
-                                    </Typography>
-                                    <Typography variant="body1" className="feature-description">
-                                        Utilizing advanced encryption and blockchain technology, we ensure the highest level of
-                                        security for your degree verification.
-                                    </Typography>
-                                </CardContent>
-                            </Card>
-                        </Grid>
-
-                        <Grid item xs={12} md={4}>
-                            <Card className="feature-card">
-                                <div className="icon-dial">
-                                    <DatabaseIcon className="feature-icon" />
-                                </div>
-                                <CardContent className="feature-content">
-                                    <Typography variant="h5" component="h3" className="feature-title">
-                                        Comprehensive Database
-                                    </Typography>
-                                    <Typography variant="body1" className="feature-description">
-                                        Access a vast and continuously updated database of degrees issued by accredited
-                                        institutions in Jharkhand.
-                                    </Typography>
-                                </CardContent>
-                            </Card>
-                        </Grid>
-
-                        <Grid item xs={12} md={4}>
-                            <Card className="feature-card">
-                                <div className="icon-dial">
-                                    <SpeedIcon className="feature-icon" />
-                                </div>
-                                <CardContent className="feature-content">
-                                    <Typography variant="h5" component="h3" className="feature-title">
-                                        Instant Results
-                                    </Typography>
-                                    <Typography variant="body1" className="feature-description">
-                                        Receive instant verification results, saving you time and providing immediate
-                                        confirmation of your degree's authenticity.
-                                    </Typography>
-                                </CardContent>
-                            </Card>
-                        </Grid>
-                    </Grid>
-                </div>
-            </section>
-
-            {/* Footer Section */}
-            <footer className="footer-section">
-                <Typography variant="body2" className="footer-text">
-                    © 2024 Degree Verification System. All rights reserved.
-                </Typography>
-            </footer>
+            </div>
         </div>
     );
-};
+}
 
-export default LandingPage;
+export default AdminDashboard;

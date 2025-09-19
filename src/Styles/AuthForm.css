@@ -1,204 +1,154 @@
-/* File: src/Styles/AuthForm.css */
+/* Auth Container */
 .auth-container {
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    background: linear-gradient(120deg, #dbeafe, #f1f5f9);
     padding: 20px;
 }
 
+/* Auth Card */
 .auth-form {
-    background: white;
+    background: #fff;
+    padding: 40px 30px;
     border-radius: 12px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-    padding: 30px;
+    box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.1);
     width: 100%;
-    max-width: 450px;
-}
-
-.auth-title {
+    max-width: 420px;
     text-align: center;
-    color: #2c3e50;
-    margin-bottom: 25px;
-    font-size: 28px;
-    font-weight: 600;
+    animation: fadeIn 0.6s ease-in-out;
 }
 
+/* Title */
+.auth-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1e3a8a;
+    margin-bottom: 20px;
+}
+
+/* Tabs */
 .tab-container {
     display: flex;
+    justify-content: center;
+    gap: 10px;
     margin-bottom: 25px;
-    border-bottom: 1px solid #eaeaea;
 }
 
 .tab-button {
     flex: 1;
-    padding: 12px;
-    background: none;
+    padding: 10px;
     border: none;
     cursor: pointer;
-    font-size: 16px;
+    border-radius: 8px;
+    background: #e5e7eb;
+    color: #374151;
     font-weight: 500;
-    color: #7f8c8d;
-    transition: all 0.3s ease;
-    border-bottom: 3px solid transparent;
-    text-transform: none;
+    transition: all 0.3s;
 }
 
 .tab-button.active {
-    color: #3498db;
-    border-bottom: 3px solid #3498db;
+    background: #2563eb;
+    color: #fff;
+    box-shadow: 0px 4px 10px rgba(37, 99, 235, 0.3);
 }
 
 .tab-button:hover:not(.active) {
-    color: #3498db;
-    background-color: rgba(52, 152, 219, 0.05);
+    background: #d1d5db;
 }
 
+/* Form Fields */
 .form-group {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.MuiInputBase-root {
     width: 100%;
-}
-
-.form-group .MuiTextField-root {
-    width: 100%;
-}
-
-.form-group .MuiInputLabel-root {
-    color: #7f8c8d;
-}
-
-.form-group .MuiOutlinedInput-root {
     border-radius: 8px;
 }
 
-.form-group .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
-    border-color: #3498db;
-}
-
-.form-group .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
-    border-color: #3498db;
-    border-width: 2px;
-}
-
-.form-group .MuiInputLabel-root.Mui-focused {
-    color: #3498db;
-}
-
+/* Password Input Container */
 .password-input-container {
+    display: flex;
+    align-items: center;
     position: relative;
-    width: 100%;
 }
 
 .password-toggle {
     position: absolute;
     right: 10px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
     top: 50%;
     transform: translateY(-50%);
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 16px;
-    padding: 5px;
-    z-index: 2;
 }
 
-.password-toggle:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
-}
-
+/* Submit Button */
 .submit-button {
-    width: 100%;
-    padding: 14px;
-    background-color: #3498db;
-    color: white;
+    background: #2563eb;
+    color: #fff;
     border: none;
+    padding: 12px;
     border-radius: 8px;
+    cursor: pointer;
     font-size: 16px;
     font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.3s;
+    width: 100%;
+    transition: background 0.3s;
     margin-top: 10px;
-    text-transform: none;
 }
 
-.submit-button:hover:not(:disabled) {
-    background-color: #2980b9;
-    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2);
+.submit-button:hover {
+    background: #1d4ed8;
 }
 
 .submit-button:disabled {
-    background-color: #bdc3c7;
+    background: #9ca3af;
     cursor: not-allowed;
-    box-shadow: none;
 }
 
-.loading {
-    display: inline-block;
-}
-
+/* Messages */
 .message {
-    padding: 12px;
-    border-radius: 8px;
     margin-top: 15px;
-    text-align: center;
+    font-size: 14px;
     font-weight: 500;
 }
 
 .message.success {
-    background-color: rgba(46, 204, 113, 0.1);
-    color: #27ae60;
-    border: 1px solid #2ecc71;
+    color: #059669; /* Green */
 }
 
 .message.error {
-    background-color: rgba(231, 76, 60, 0.1);
-    color: #e74c3c;
-    border: 1px solid #e74c3c;
+    color: #dc2626; /* Red */
 }
 
-/* Material-UI TextField custom styles */
+/* Loading */
+.loading {
+    font-size: 14px;
+    font-style: italic;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Make inputs fill width */
 .MuiTextField-root {
-    margin-bottom: 20px;
+    width: 100% !important;
 }
 
-.MuiOutlinedInput-input {
-    padding: 14px;
-}
-
-.MuiInputLabel-outlined {
-    transform: translate(14px, 14px) scale(1);
-}
-
-.MuiInputLabel-outlined.MuiInputLabel-shrink {
-    transform: translate(14px, -6px) scale(0.75);
-}
-
-.MuiOutlinedInput-notchedOutline {
-    border-color: #ddd;
-}
-
-.Mui-focused .MuiOutlinedInput-notchedOutline {
-    border-color: #3498db !important;
-    border-width: 2px !important;
-}
-
-.MuiInputLabel-root.Mui-focused {
-    color: #3498db !important;
-}
-
-/* Responsive adjustments */
-@media (max-width: 480px) {
-    .auth-form {
-        padding: 20px;
-    }
-
-    .auth-title {
-        font-size: 24px;
-    }
-
-    .MuiOutlinedInput-input {
-        padding: 12px;
-    }
+.MuiInputBase-root {
+    width: 100% !important;
+    border-radius: 8px;
 }
